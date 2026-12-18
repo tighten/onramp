@@ -66,7 +66,7 @@
 
                                 <div class="relative max-w-xs mt-4">
                                     <select
-                                        class="block w-full px-4 py-2 pr-8 text-sm leading-tight bg-white border rounded-md border-gray shadow appearance-none hover:border-gray focus:outline-none focus:shadow-outline{{ $errors->has('name') ? ' border-cabernet' : '' }}"
+                                        class="block w-full px-4 py-2 pr-8 text-sm leading-tight bg-white border rounded-md border-gray shadow appearance-none hover:border-gray focus:outline-none focus:shadow-outline{{ $errors->has($localePreferenceKey) ? ' border-cabernet' : '' }}"
                                         name="{{ $localePreferenceKey }}"
                                         aria-labelledby="locale-label">
                                         @foreach (Facades\App\Localization\Locale::slugs() as $slug)

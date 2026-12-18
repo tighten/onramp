@@ -38,7 +38,7 @@
 
                                 <div class="relative max-w-xs mt-4">
                                     <select aria-labelledby="locale-label"
-                                        class="cursor-pointer block w-full px-4 py-2 pr-8 text-sm leading-tight bg-white border border-gray rounded-md shadow appearance-none hover:border-silver focus:outline-none focus:shadow-outline{{ $errors->has('name') ? ' border-cabernet' : '' }}"
+                                        class="cursor-pointer block w-full px-4 py-2 pr-8 text-sm leading-tight bg-white border border-gray rounded-md shadow appearance-none hover:border-silver focus:outline-none focus:shadow-outline{{ $errors->has($localePreferenceKey) ? ' border-cabernet' : '' }}"
                                         name="{{ $localePreferenceKey }}">
                                         @foreach ($locale->slugs() as $slug)
                                             <option

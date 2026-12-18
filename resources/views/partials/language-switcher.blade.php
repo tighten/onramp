@@ -8,14 +8,9 @@
                 data-testid="language-switcher-toggle" @click="isOpen = !isOpen">
                 <span x-text="language"></span>
 
-                <svg class="w-3 h-auto ml-2 duration-300 ease-in-out stroke-current transition-rotate text-mint"
-                    :class="{
-                        'transform -scale-y-100': isOpen
-                    }"
-                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 11">
-                    <path d="M2 2l6 6 6-6" stroke-width="3" fill="none" fill-rule="evenodd"
-                        stroke-linecap="round" />
-                </svg>
+                <x-icon name="chevron-down"
+                    class="w-3 h-auto ml-2 duration-300 ease-in-out stroke-current transition-rotate text-mint"
+                    x-bind:class="{ 'transform -scale-y-100': isOpen }" />
             </button>
         </div>
 
@@ -53,12 +48,9 @@
                     class="mr-3 font-bold text-body focus:outline-none focus:border-white">
                 </button>
 
-                <svg class="w-3 h-auto transition duration-300 ease-in-out stroke-current text-mint"
-                    :class="{ 'transform -scale-y-100': isOpen }" xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 16 11">
-                    <path d="M2 2l6 6 6-6" stroke-width="3" fill="none" fill-rule="evenodd"
-                        stroke-linecap="round" />
-                </svg>
+                <x-icon name="chevron-down"
+                    class="w-3 h-auto transition duration-300 ease-in-out stroke-current text-mint"
+                    x-bind:class="{ 'transform -scale-y-100': isOpen }" />
             </label>
         </div>
 

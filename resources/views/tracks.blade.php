@@ -46,10 +46,8 @@
                                 @foreach ($tracks as $track)
                                     <td class="border px-4 py-2 text-center">
                                         @if ($track->modules->pluck('id')->contains($module->id))
-                                            <svg class="text-emerald mx-auto w-5 fill-current"
-                                                viewBox="0 0 20 20">
-                                                <path d="M0 11l2-2 5 5L18 3l2 2L7 18z" />
-                                            </svg>
+                                            <x-icon name="check"
+                                                class="text-emerald mx-auto w-5 fill-current" />
                                         @endif
                                     </td>
                                 @endforeach

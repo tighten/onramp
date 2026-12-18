@@ -10,7 +10,7 @@
             <div class="py-16 text-2xl rounded-md bg-blue-black lg:h4 h-full">
                 <div
                     class="flex items-center justify-center w-16 h-16 mx-auto rounded-full bg-mint md:w-20 md:h-20">
-                    @include('partials.svg.star')
+                    <x-icon name="star" class="w-6 text-white stroke-current md:w-10" />
                 </div>
                 <h3 class="sm:max-w-[145px] mx-auto mt-4 font-semibold text-center lg:max-w-xs">
                     {{ __('Brand-new developers') }}</h3>
@@ -21,7 +21,7 @@
             <div class="py-16 text-2xl rounded-md bg-blue-black lg:h4 h-full">
                 <div
                     class="flex items-center justify-center w-16 h-16 mx-auto rounded-full bg-mint md:w-20 md:h-20">
-                    @include('partials.svg.code')
+                    <x-icon name="code" class="w-6 text-white stroke-current md:w-10" />
                 </div>
                 <h3 class="sm:max-w-[145px] mx-auto mt-4 font-semibold text-center lg:max-w-xs">
                     {{ __('Frontend developers') }}</h3>
@@ -32,7 +32,7 @@
             <div class="py-16 text-2xl rounded-md lg:h4 bg-blue-black h-full">
                 <div
                     class="flex items-center justify-center w-16 h-16 mx-auto rounded-full bg-mint md:w-20 md:h-20">
-                    @include('partials.svg.wp')
+                    <x-icon name="wordpress" class="w-6 text-white stroke-current md:w-10" />
                 </div>
                 <h3 class="sm:max-w-[145px] mx-auto mt-4 font-semibold text-center lg:max-w-xs">
                     {{ __('WordPress developers') }}</h3>

@@ -13,23 +13,14 @@
                     {{ badgeText }}
                 </span>
 
-                <svg
-                    v-if="isCompleted"
-                    class="ml-3 h-3 w-3 fill-current"
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 20 20"
-                >
-                    <path
-                        d="M10 0c5.523 0 10 4.477 10 10s-4.477 10-10 10S0 15.523 0 10 4.477 0 10 0zm3.94 5.94L8.5 11.378l-1.94-1.94-2.12 2.122 4.06 4.06 7.56-7.56-2.12-2.122z"
-                        fill-rule="evenodd"
-                    />
-                </svg>
+                <Icon name="check-circle" v-if="isCompleted" class="ml-3 h-3 w-3 fill-current" />
             </button>
         </template>
     </completable>
 </template>
 
 <script setup>
+import Icon from '../Icon.vue';
 import Completable from './Completable.vue';
 
 defineProps({

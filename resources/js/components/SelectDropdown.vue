@@ -10,20 +10,11 @@
         >
             <span>{{ selected }}</span>
 
-            <svg
+            <Icon
+                name="chevron-down"
                 class="absolute top-0 right-0 mr-5 h-full w-4 stroke-current"
                 :class="{ 'mt-0 -scale-y-100 transform': isOpen }"
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 16 11"
-            >
-                <path
-                    d="M2 2l6 6 6-6"
-                    stroke-width="3"
-                    fill="none"
-                    fill-rule="evenodd"
-                    stroke-linecap="round"
-                />
-            </svg>
+            />
         </button>
 
         <ul
@@ -43,15 +34,10 @@
                     <span>{{ option }}</span>
 
                     <template v-if="selected === option">
-                        <svg
+                        <Icon
+                            name="check-thick"
                             class="absolute top-1/2 right-0 mr-5 h-3 w-3 -translate-y-1/2 transform fill-current text-emerald"
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                d="M20.285 2l-11.285 11.567-5.286-5.011-3.714 3.716 9 8.728 15-15.285z"
-                            ></path>
-                        </svg>
+                        />
                     </template>
                 </button>
             </li>
@@ -60,6 +46,7 @@
 </template>
 
 <script setup>
+import Icon from './Icon.vue';
 import { ref, onMounted } from 'vue';
 
 const { options, tabindex } = defineProps({

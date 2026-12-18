@@ -15,7 +15,7 @@
         "postcss": "^8.5.23",
         "prettier": "^3.6.0",
         "prettier-plugin-tailwindcss": "^0.7.2",
-        "vite": "^8.3.5",
+        "vite": "^8.4.4",
         "vue-loader": "^17.4.2"
     },
     "dependencies": {

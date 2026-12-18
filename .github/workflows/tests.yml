@@ -43,9 +43,6 @@ jobs:
           composer install --prefer-dist --no-interaction --no-progress
           npm install
 
-      - name: Install Playwright browser
-        run: npx playwright install --with-deps chromium
-
       - name: Build Assets
         run: npm run build
 
@@ -55,5 +52,7 @@ jobs:
       - name: Generate key
         run: php artisan key:generate
 
+      # Browser tests (tests/Browser) are local-only: the Playwright version
+      # pest-plugin-browser 4.x supports can't install on ubuntu-latest.
       - name: Run PHP tests
-        run: php artisan test
+        run: php artisan test --testsuite=Unit,Feature

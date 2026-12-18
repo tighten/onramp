@@ -32,14 +32,14 @@
                                 {!! new Parsedown()->text($term->getTranslation('description', locale())) !!}
                             </div>
 
-                            @if ($term->resourcesForCurrentSession->count() > 0)
+                            @if ($term->resourcesForCurrentSession->isNotEmpty())
                                 <div class="mt-4 flex flex-col">
                                     <span
                                         class="mb-2 font-semibold">{{ __('Related resources:') }}</span>
-                                    @foreach ($term->resourcesForCurrentSession()->get() as $resource)
+                                    @foreach ($term->resourcesForCurrentSession as $resource)
                                         <span>
                                             <a class="underline"
-                                                href="{{ route_wlocale('modules.show', ['module' => $resource->modules()->first(), 'resourceType' => $resource->is_free ? 'free-resources' : 'paid-resources']) }}">{{ $resource->modules()->first()->name }}</a>
+                                                href="{{ route_wlocale('modules.show', ['module' => $resource->modules->first(), 'resourceType' => $resource->is_free ? 'free-resources' : 'paid-resources']) }}">{{ $resource->modules->first()->name }}</a>
                                             &gt;
                                             <a class="inline-flex items-center"
                                                 href="{{ $resource->url }}">

@@ -11,7 +11,7 @@ class GlossaryController extends Controller
     {
         return view('glossary', [
             'pageTitle' => __('Glossary'),
-            'terms' => Term::with(['resourcesForCurrentSession', 'relatedTerms'])->get(),
+            'terms' => Term::with(['resourcesForCurrentSession.modules', 'relatedTerms'])->get(),
         ]);
     }
 }

@@ -6,6 +6,7 @@ use App\Models\Module;
 use App\Models\Resource;
 use App\Models\Term;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 uses(TestCase::class);
@@ -45,4 +46,30 @@ test('glossary page hides related resources not in the current locale', function
     $response = $this->get("/{$currentLocale}/glossary");
     $response->assertSee($englishResource->name);
     $response->assertDontSee($spanishResource->name);
+});
+
+test('glossary page query count does not grow with terms or resources', function () {
+    $createTermsWithResources = function (int $count) {
+        Term::factory()->count($count)->create()->each(function (Term $term) {
+            $resources = Resource::factory()->count(2)->create(['language' => 'en']);
+            Module::factory()->create()->resources()->saveMany($resources);
+            $term->resources()->saveMany($resources);
+        });
+    };
+
+    $countQueries = function () {
+        DB::flushQueryLog();
+        DB::enableQueryLog();
+        $this->get('/en/glossary')->assertOk();
+        DB::disableQueryLog();
+
+        return count(DB::getQueryLog());
+    };
+
+    $createTermsWithResources(1);
+    $queriesForOneTerm = $countQueries();
+
+    $createTermsWithResources(4);
+
+    expect($countQueries())->toBe($queriesForOneTerm);
 });

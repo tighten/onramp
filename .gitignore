@@ -20,3 +20,5 @@ _ide_helper.php
 .phpstorm.meta.php
 .php_cs.cache
 .DS_Store
+
+/tests/Browser/Screenshots

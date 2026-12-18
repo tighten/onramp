@@ -43,8 +43,14 @@ jobs:
           composer install --prefer-dist --no-interaction --no-progress
           npm install
 
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
       - name: Build Assets
         run: npm run build
+
+      - name: Run JavaScript tests
+        run: npm test
 
       - name: Generate key
         run: php artisan key:generate

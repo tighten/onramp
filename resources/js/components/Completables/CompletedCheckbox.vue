@@ -3,7 +3,14 @@
         <template v-slot="{ toggle, isCompleted }">
             <div class="mr-1 inline-block">
                 <div
+                    role="checkbox"
+                    tabindex="0"
+                    :aria-checked="isCompleted"
+                    aria-label="Completed"
+                    data-testid="resource-completion-toggle"
                     @click="toggle"
+                    @keydown.space.prevent="toggle"
+                    @keydown.enter.prevent="toggle"
                     class="cursor-pointer transition duration-200 ease-in-out"
                     :class="{
                         'text-teal hover:text-teal': isCompleted,

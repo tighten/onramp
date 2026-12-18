@@ -1,7 +1,21 @@
 <?php
 
-uses(\Tests\TestCase::class)->in('Unit');
-uses(\Illuminate\Foundation\Testing\RefreshDatabase::class)->in('Unit');
+use App\Models\Module;
+use App\Models\Skill;
+use App\Models\Term;
+use App\Models\Track;
+use App\Models\User;
+use App\OperatingSystem;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Pest\Browser\Execution;
+use Tests\BrowserTestCase;
+use Tests\TestCase;
+
+uses(TestCase::class)->in('Unit');
+uses(RefreshDatabase::class)->in('Unit');
+
+uses(BrowserTestCase::class)->in('Browser');
+uses(RefreshDatabase::class)->in('Browser');
 
 /*
 |--------------------------------------------------------------------------
@@ -41,3 +55,59 @@ uses(\Illuminate\Foundation\Testing\RefreshDatabase::class)->in('Unit');
 */
 
 /** @link https://pestphp.com/docs/custom-helpers */
+
+/*
+|--------------------------------------------------------------------------
+| Browser test helpers
+|--------------------------------------------------------------------------
+*/
+
+function seedBrowserContent(): Module
+{
+    $track = Track::factory()->create();
+    $modules = Module::factory()->count(3)->create();
+    $track->modules()->attach($modules);
+
+    $modules->each(function (Module $module) {
+        $resources = collect([true, false])->map(fn (bool $isFree) => App\Models\Resource::factory()->createQuietly([
+            'is_free' => $isFree,
+            'language' => 'en',
+            'os' => OperatingSystem::ANY,
+            'type' => App\Models\Resource::VIDEO_TYPE,
+            'is_bonus' => false,
+        ]));
+
+        $module->resources()->attach($resources);
+        Skill::factory()->count(2)->create(['module_id' => $module->id]);
+
+        Term::factory()->create()->resources()->attach($resources->first());
+    });
+
+    return $modules->first();
+}
+
+/**
+ * Retry an expectation until it passes or the browser timeout is reached.
+ * Use it to wait for background requests (e.g. a click that saves via axios)
+ * to land in the database.
+ */
+function eventually(callable $expectation): mixed
+{
+    return Execution::instance()->waitForExpectation($expectation);
+}
+
+/**
+ * Create a signed-in learner whose track includes the given module, which is
+ * what unlocks the completion controls on the module page.
+ */
+function signInLearnerFor(Module $module, array $attributes = []): User
+{
+    $user = User::factory()->create([
+        'track_id' => $module->tracks()->first()->id,
+        ...$attributes,
+    ]);
+
+    test()->actingAs($user);
+
+    return $user;
+}

@@ -62,16 +62,6 @@
                                     @endforeach
                                 </div>
                             @endif
-
-                            @if ($term->relatedTerms->count() > 0)
-                                <div class="mt-4 flex items-center">
-                                    <span class="text-steel">{{ __('Related Terms:') }}</span>
-                                    @foreach ($term->relatedTerms as $relatedTerm)
-                                        <a class="text-steel bg-gray ml-2 rounded-full px-3 text-sm font-semibold"
-                                            href="#{{ $relatedTerm->name }}">#{{ $relatedTerm->name }}</a>
-                                    @endforeach
-                                </div>
-                            @endif
                         </li>
                     @empty
                         <li class="m-4 mt-6 list-none">

@@ -73,3 +73,13 @@ test('glossary page query count does not grow with terms or resources', function
 
     expect($countQueries())->toBe($queriesForOneTerm);
 });
+
+test('glossary page lists each related term once', function () {
+    $term = Term::factory()->create();
+    $relatedTerm = Term::factory()->create();
+    $term->relatedTerms()->attach($relatedTerm);
+
+    $html = $this->get('/en/glossary')->assertOk()->getContent();
+
+    expect(substr_count($html, 'data-testid="related-term"'))->toBe(1);
+});

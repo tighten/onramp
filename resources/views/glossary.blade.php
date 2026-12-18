@@ -58,7 +58,8 @@
                                     <span class="text-steel">{{ __('Related Terms:') }}</span>
                                     @foreach ($term->relatedTerms as $relatedTerm)
                                         <a class="text-steel bg-gray ml-2 rounded-full px-3 text-sm font-semibold"
-                                            href="#{{ $relatedTerm->name }}">#{{ $relatedTerm->name }}</a>
+                                            href="#{{ $relatedTerm->name }}"
+                                            data-testid="related-term">#{{ $relatedTerm->name }}</a>
                                     @endforeach
                                 </div>
                             @endif

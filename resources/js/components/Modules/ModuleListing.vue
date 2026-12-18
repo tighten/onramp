@@ -2,7 +2,7 @@
     <div>
         <!-- Search and Filter Controls -->
         <div
-            class="lg:mt-18 grid w-full grid-cols-12 space-y-4 px-4 md:space-y-0 md:px-8 lg:px-20 2xl:px-32"
+            class="grid w-full grid-cols-12 space-y-4 px-4 md:space-y-0 md:px-8 lg:mt-18 lg:px-20 2xl:px-32"
         >
             <div v-if="userLoggedIn" class="col-span-12 md:col-span-5 lg:col-span-4">
                 <span class="rounded-md shadow-sm">

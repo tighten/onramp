@@ -6,7 +6,7 @@
                 :class="{
                     'bg-white text-teal hover:bg-transparent hover:text-white': isCompleted,
                 }"
-                class="mt-8 flex w-full items-center justify-center rounded-3xl border-2 border-white px-4 py-2 text-sm font-semibold leading-none text-white transition-colors duration-200 ease-in-out hover:bg-white hover:text-teal focus:outline-none lg:mt-0"
+                class="mt-8 flex w-full items-center justify-center rounded-3xl border-2 border-white px-4 py-2 text-sm leading-none font-semibold text-white transition-colors duration-200 ease-in-out hover:bg-white hover:text-teal focus:outline-none lg:mt-0"
                 @click="toggle"
             >
                 <svg

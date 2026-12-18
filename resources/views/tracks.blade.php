@@ -11,11 +11,7 @@
                 @foreach ($tracks as $track)
                     <div class="my-2 pb-8">
                         <div class="bg-silver border-b-2 px-4 py-2 font-semibold">
-                            {{
-                                __(
-                                    $track->name,
-                                )
-                            }}
+                            {{ __($track->name) }}
                         </div>
                         <div>
                             <div class="px-6 py-2 font-semibold">{{ __('Modules') }}:</div>
@@ -32,20 +28,12 @@
                     <thead>
                         <tr class="bg-silver/50">
                             <th class="border px-4 py-2">
-                                {{
-                                    __(
-                                        'Module Name',
-                                    )
-                                }}
+                                {{ __('Module Name') }}
                             </th>
 
                             @foreach ($tracks as $track)
                                 <th class="border px-4 py-2">
-                                    {{
-                                        __(
-                                            $track->name,
-                                        )
-                                    }}
+                                    {{ __($track->name) }}
                                 </th>
                             @endforeach
                         </tr>
@@ -58,7 +46,10 @@
                                 @foreach ($tracks as $track)
                                     <td class="border px-4 py-2 text-center">
                                         @if ($track->modules->pluck('id')->contains($module->id))
-                                            <svg class="text-emerald mx-auto w-5 fill-current" viewBox="0 0 20 20"><path d="M0 11l2-2 5 5L18 3l2 2L7 18z" /></svg>
+                                            <svg class="text-emerald mx-auto w-5 fill-current"
+                                                viewBox="0 0 20 20">
+                                                <path d="M0 11l2-2 5 5L18 3l2 2L7 18z" />
+                                            </svg>
                                         @endif
                                     </td>
                                 @endforeach

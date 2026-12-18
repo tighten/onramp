@@ -6,12 +6,11 @@
             :hide-tabs-on-desktop="true"
             class="mt-10"
         >
-            <Tab
-                name="Beginner"
-                :selected="internalSelectedTab === 'Beginner'"
-            >
+            <Tab name="Beginner" :selected="internalSelectedTab === 'Beginner'">
                 <div class="px-2 md:px-8 lg:px-20 2xl:px-32">
-                    <h2 class="mb-10 hidden w-full text-4xl font-semibold leading-tight tracking-tight text-steel lg:block">
+                    <h2
+                        class="mb-10 hidden w-full text-4xl leading-tight font-semibold tracking-tight text-steel lg:block"
+                    >
                         {{ capitalize('Beginner') }}
                     </h2>
                     <div class="flex w-full flex-wrap">
@@ -33,12 +32,11 @@
                     </div>
                 </div>
             </Tab>
-            <Tab
-                name="Intermediate"
-                :selected="internalSelectedTab === 'Intermediate'"
-            >
-                <div class="px-2 md:px-8 lg:px-20 2xl:px-32 lg:mt-32">
-                    <h2 class="mb-10 hidden w-full text-4xl font-semibold leading-tight tracking-tight text-steel lg:block">
+            <Tab name="Intermediate" :selected="internalSelectedTab === 'Intermediate'">
+                <div class="px-2 md:px-8 lg:mt-32 lg:px-20 2xl:px-32">
+                    <h2
+                        class="mb-10 hidden w-full text-4xl leading-tight font-semibold tracking-tight text-steel lg:block"
+                    >
                         {{ capitalize('Intermediate') }}
                     </h2>
                     <div class="flex w-full flex-wrap">
@@ -60,12 +58,11 @@
                     </div>
                 </div>
             </Tab>
-            <Tab
-                name="Advanced"
-                :selected="internalSelectedTab === 'Advanced'"
-            >
-                <div class="px-2 md:px-8 lg:px-20 2xl:px-32 lg:mt-32">
-                    <h2 class="mb-10 hidden w-full text-4xl font-semibold leading-tight tracking-tight text-steel lg:block">
+            <Tab name="Advanced" :selected="internalSelectedTab === 'Advanced'">
+                <div class="px-2 md:px-8 lg:mt-32 lg:px-20 2xl:px-32">
+                    <h2
+                        class="mb-10 hidden w-full text-4xl leading-tight font-semibold tracking-tight text-steel lg:block"
+                    >
                         {{ capitalize('Advanced') }}
                     </h2>
                     <div class="flex w-full flex-wrap">
@@ -87,12 +84,11 @@
                     </div>
                 </div>
             </Tab>
-            <Tab
-                name="Bonus"
-                :selected="internalSelectedTab === 'Bonus'"
-            >
-                <div class="px-2 md:px-8 lg:px-20 2xl:px-32 lg:mt-32">
-                    <h2 class="mb-10 hidden w-full text-4xl font-semibold leading-tight tracking-tight text-steel lg:block">
+            <Tab name="Bonus" :selected="internalSelectedTab === 'Bonus'">
+                <div class="px-2 md:px-8 lg:mt-32 lg:px-20 2xl:px-32">
+                    <h2
+                        class="mb-10 hidden w-full text-4xl leading-tight font-semibold tracking-tight text-steel lg:block"
+                    >
                         {{ capitalize('Bonus') }}
                     </h2>
                     <div class="flex w-full flex-wrap">
@@ -115,36 +111,39 @@
 </template>
 
 <script setup>
-    import { ref, watch } from 'vue';
-    import Tab from '../Tabs/Tab.vue';
-    import Tabs from '../Tabs/Tabs.vue';
-    import ModuleCard from './ModuleCard.vue';
+import { ref, watch } from 'vue';
+import Tab from '../Tabs/Tab.vue';
+import Tabs from '../Tabs/Tabs.vue';
+import ModuleCard from './ModuleCard.vue';
 
-    const props = defineProps({
-        selectedTab: String,
-        beginnerModules: Array,
-        intermediateModules: Array,
-        advancedModules: Array,
-        currentBonusModules: Array,
-        capitalize: Function,
-        userModules: Array,
-        userLoggedIn: Boolean,
-        getModuleCompletedResources: Function,
-        getModuleIsCompleted: Function,
-        moduleHasNewResources: Function,
-    });
+const props = defineProps({
+    selectedTab: String,
+    beginnerModules: Array,
+    intermediateModules: Array,
+    advancedModules: Array,
+    currentBonusModules: Array,
+    capitalize: Function,
+    userModules: Array,
+    userLoggedIn: Boolean,
+    getModuleCompletedResources: Function,
+    getModuleIsCompleted: Function,
+    moduleHasNewResources: Function,
+});
 
-    const emit = defineEmits(['update:selectedTab']);
+const emit = defineEmits(['update:selectedTab']);
 
-    const internalSelectedTab = ref(props.selectedTab || 'Beginner');
+const internalSelectedTab = ref(props.selectedTab || 'Beginner');
 
-    watch(() => props.selectedTab, (val) => {
+watch(
+    () => props.selectedTab,
+    (val) => {
         if (val && val !== internalSelectedTab.value) {
             internalSelectedTab.value = val;
         }
-    });
+    }
+);
 
-    watch(internalSelectedTab, (val) => {
-        emit('update:selectedTab', val);
-    });
+watch(internalSelectedTab, (val) => {
+    emit('update:selectedTab', val);
+});
 </script>

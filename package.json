@@ -7,11 +7,15 @@
         "dev": "vite",
         "build": "vite build",
         "preview": "vite preview",
-        "format": "prettier \"resources/**/*.{css,js,vue}\" --write"
+        "format": "prettier \"resources/**/*.{css,js,vue}\" \"resources/views/**/*.blade.php\" --write",
+        "prepare": "husky"
     },
     "devDependencies": {
+        "@shufo/prettier-plugin-blade": "^1.16.3",
         "concurrently": "^9.2.5",
+        "husky": "^9.1.7",
         "laravel-vite-plugin": "^3.1.0",
+        "lint-staged": "^17.7.0",
         "postcss": "^8.5.23",
         "prettier": "^3.6.0",
         "prettier-plugin-tailwindcss": "^0.7.2",
@@ -33,5 +37,10 @@
         "vue": "^3.5.47",
         "vue-select": "^4.0.0-beta.6"
     },
-    "$schema": "https://www.schemastore.org/package.json"
+    "$schema": "https://www.schemastore.org/package.json",
+    "lint-staged": {
+        "resources/**/*.{css,js,vue}": "prettier --write",
+        "resources/views/**/*.blade.php": "prettier --write",
+        "**/!(*.blade).php": "vendor/bin/duster fix --using=tlint,pint"
+    }
 }

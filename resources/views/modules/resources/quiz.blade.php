@@ -1,5 +1,5 @@
 @php
-use App\Models\Resource;
+    use App\Models\Resource;
 @endphp
 
 <div>

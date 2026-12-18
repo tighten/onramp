@@ -6,7 +6,7 @@
         >
             <span :class="`relative block h-44 w-full ${cardColorClass}`">
                 <div v-if="hasNewContent" :class="`h-2 ${labelColorClass}`"></div>
-                <div class="absolute right-0 top-0 z-10 flex flex-col items-end">
+                <div class="absolute top-0 right-0 z-10 flex flex-col items-end">
                     <span
                         v-if="hasNewContent"
                         :class="`inline-flex items-center px-3 py-1 text-sm font-semibold text-white ${labelColorClass} rounded-bl-md`"
@@ -25,7 +25,7 @@
 
                 <span
                     v-show="isCompleted && isUserModule"
-                    class="absolue text-east-bay absolute bottom-0 right-0 z-10 mb-3 mr-3 inline-flex items-center rounded-full bg-white px-3 py-1 text-sm font-semibold shadow-md"
+                    class="absolue text-east-bay absolute right-0 bottom-0 z-10 mr-3 mb-3 inline-flex items-center rounded-full bg-white px-3 py-1 text-sm font-semibold shadow-md"
                 >
                     Completed
                     <svg
@@ -42,13 +42,13 @@
             </span>
 
             <span class="block flex-1 bg-white p-4">
-                <h4 class="text-base font-semibold leading-5 tracking-normal">
+                <h4 class="text-base leading-5 font-semibold tracking-normal">
                     {{ item.name[trans.locale] ? item.name[trans.locale] : item.name['en'] }}
                 </h4>
 
                 <template v-if="!isCompleted && isUserModule">
                     <p
-                        class="mt-5 border-t border-silver pt-5 text-sm font-semibold uppercase tracking-wider text-steel"
+                        class="mt-5 border-t border-silver pt-5 text-sm font-semibold tracking-wider text-steel uppercase"
                     >
                         My progress:
                     </p>

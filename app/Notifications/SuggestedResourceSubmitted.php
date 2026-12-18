@@ -2,11 +2,11 @@
 
 namespace App\Notifications;
 
-use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
-use Illuminate\Notifications\Messages\SlackAttachment;
-use Illuminate\Notifications\Messages\SlackMessage;
 use Illuminate\Notifications\Notification;
+use Illuminate\Notifications\Slack\BlockKit\Blocks\ContextBlock;
+use Illuminate\Notifications\Slack\BlockKit\Blocks\SectionBlock;
+use Illuminate\Notifications\Slack\SlackMessage;
 
 class SuggestedResourceSubmitted extends Notification
 {
@@ -42,16 +42,21 @@ class SuggestedResourceSubmitted extends Notification
         return ['slack'];
     }
 
-    public function toSlack($notifiable)
+    public function toSlack($notifiable): SlackMessage
     {
         return (new SlackMessage)
-            ->from('Onramp', ':onramp:')
-            ->content('New resource suggested!')
-            ->attachment(function (SlackAttachment $attachment) {
-                $attachment
-                    ->title('View in Nova', url('/nova'))
-                    ->fields($this->fields)
-                    ->timestamp(Carbon::now());
+            ->text('New resource suggested!')
+            ->headerBlock('New resource suggested!')
+            ->sectionBlock(function (SectionBlock $block) {
+                foreach ($this->fields as $label => $value) {
+                    $block->field("*{$label}:*\n{$value}")->markdown();
+                }
+            })
+            ->sectionBlock(function (SectionBlock $block) {
+                $block->text(sprintf('*<%s|View in Nova>*', url('/nova')))->markdown();
+            })
+            ->contextBlock(function (ContextBlock $block) {
+                $block->text(now()->toDayDateTimeString());
             });
     }
 }

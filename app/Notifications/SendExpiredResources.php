@@ -36,7 +36,7 @@ class SendExpiredResources extends Notification
                     $resource->url,
                     ucwords($resource->name),
                     $resource->days_til_expired,
-                ));
+                ))->markdown();
             })->contextBlock(function (ContextBlock $block) use ($resource) {
                 $block->text(sprintf(
                     "Used in %s modules\t\t\tExpiration Date: %s",
@@ -52,7 +52,7 @@ class SendExpiredResources extends Notification
                     '*<%s|%s>*',
                     url('/nova'),
                     "+ {$remainingResources} more expired or expiring resources",
-                ));
+                ))->markdown();
             });
         }
 

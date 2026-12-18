@@ -1,7 +1,7 @@
 <template>
     <div class="mt-12">
         <div class="px-2 md:px-8 lg:mb-24 lg:px-20 2xl:px-32">
-            <h2 class="mb-8 w-full text-4xl font-semibold leading-tight tracking-tight text-steel">
+            <h2 class="mb-8 w-full text-4xl leading-tight font-semibold tracking-tight text-steel">
                 Beginner
             </h2>
             <div class="flex w-full flex-wrap">
@@ -17,7 +17,7 @@
         </div>
 
         <div class="px-2 md:px-8 lg:mb-24 lg:px-20 2xl:px-32">
-            <h2 class="mb-8 w-full text-4xl font-semibold leading-tight tracking-tight text-steel">
+            <h2 class="mb-8 w-full text-4xl leading-tight font-semibold tracking-tight text-steel">
                 Intermediate
             </h2>
             <div class="flex w-full flex-wrap">
@@ -33,7 +33,7 @@
         </div>
 
         <div class="px-2 md:px-8 lg:mb-24 lg:px-20 2xl:px-32">
-            <h2 class="mb-8 w-full text-4xl font-semibold leading-tight tracking-tight text-steel">
+            <h2 class="mb-8 w-full text-4xl leading-tight font-semibold tracking-tight text-steel">
                 Advanced
             </h2>
             <div class="flex w-full flex-wrap">
@@ -49,7 +49,7 @@
         </div>
 
         <div v-if="currentBonusModules.length" class="px-2 md:px-8 lg:mb-24 lg:px-20 2xl:px-32">
-            <h2 class="mb-8 w-full text-4xl font-semibold leading-tight tracking-tight text-steel">
+            <h2 class="mb-8 w-full text-4xl leading-tight font-semibold tracking-tight text-steel">
                 Bonus
             </h2>
             <div class="flex w-full flex-wrap">

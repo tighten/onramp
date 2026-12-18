@@ -1,15 +1,10 @@
-<div x-data="{isMenuOpen: false, toggle() { this.isMenuOpen = !this.isMenuOpen}}"
-    class="relative px-4 xl:hidden"
-    x-cloak
-    v-pre>
+<div x-data="{ isMenuOpen: false, toggle() { this.isMenuOpen = !this.isMenuOpen } }" class="relative px-4 xl:hidden" x-cloak v-pre>
     <div class="flex items-center justify-between w-full">
         <a href="{{ route_wlocale('welcome') }}">
             @include('partials.svg.logo-nav')
         </a>
 
-        <button x-on:click="toggle()"
-            aria-label="Main Menu"
-            type="button"
+        <button x-on:click="toggle()" aria-label="Main Menu" type="button"
             class="relative transition duration-300 ease-in-out mobileMenuBtn"
             x-bind:class="isMenuOpen ? 'isActive' : ''">
             <div class="h-[2px] my-3 rounded w-8 bg-mint"
@@ -18,9 +13,7 @@
         </button>
     </div>
 
-    <div x-show="isMenuOpen"
-        x-cloak
-        x-on:click.away="isMenuOpen = false"
+    <div x-show="isMenuOpen" x-cloak x-on:click.away="isMenuOpen = false"
         class="absolute left-0 top-[45px] w-full min-h-[75vh] overflow-y-auto  bg-blue-black pb-4 z-[-1]"
         x-transition:enter="transition-all ease-in duration-200 origin-top"
         x-transition:enter-start="opacity-0 transform scale-y-0"
@@ -54,9 +47,7 @@
                     onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                     <span>{{ __('Log out') }}</span>
                 </a>
-                <form id="logout-form"
-                    action="{{ route_wlocale('logout') }}"
-                    method="POST"
+                <form id="logout-form" action="{{ route_wlocale('logout') }}" method="POST"
                     class="hidden">
                     {{ csrf_field() }}
                 </form>

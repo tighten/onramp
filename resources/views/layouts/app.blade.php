@@ -2,7 +2,9 @@
 @php
     $fullPageTitle = (isset($pageTitle) ? "{$pageTitle} | " : '') . __('Onramp to Laravel');
 @endphp
-<html lang="{{ locale() }}" class="scroll-pt-[110px] xl:scroll-pt-[130px] antialiased scroll-smooth">
+<html lang="{{ locale() }}"
+    class="scroll-pt-[110px] xl:scroll-pt-[130px] antialiased scroll-smooth">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -18,10 +20,12 @@
     <meta property="twitter:url" content="{{ $ogUrl ?? url()->current() }}">
     <meta property="twitter:title" content="{{ $fullPageTitle }}">
     <meta property="twitter:description"
-          content="{{ $ogDescription ?? __('Learn everything you need to get hired writing Laravel, quickly and easily.') }}">
-    <meta property="twitter:image" content="{{ $ogImage ?? url('/images/opengraph-logo-dark.png') }}">
+        content="{{ $ogDescription ?? __('Learn everything you need to get hired writing Laravel, quickly and easily.') }}">
+    <meta property="twitter:image"
+        content="{{ $ogImage ?? url('/images/opengraph-logo-dark.png') }}">
 
-    <link href="https://fonts.googleapis.com/css?family=Work+Sans:400,600,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Work+Sans:400,600,700&display=swap"
+        rel="stylesheet">
 
     @vite(['resources/css/app.css'])
 
@@ -40,8 +44,7 @@
                 if (window.localStorage) {
                     localStorage.setItem('onramp_locale', value);
                 }
-            } catch (e) {
-            }
+            } catch (e) {}
             let segments = window.location.pathname.split("/");
             if (segments.length > 1) {
                 segments[1] = value;
@@ -66,9 +69,9 @@
             const topButton = window.document.querySelector('#top-button');
 
             if (heroBanner) {
-                isInViewport(heroBanner)
-                    ? topButton.classList.add("invisible")
-                    : topButton.classList.remove("invisible");
+                isInViewport(heroBanner) ?
+                    topButton.classList.add("invisible") :
+                    topButton.classList.remove("invisible");
             }
         });
     </script>
@@ -83,34 +86,28 @@
 </head>
 
 <body class="bg-blue-black font-normal font-work-sans text-gray-black mt-16 min-w-xs">
-<div class="mx-auto px-2 lg:container">
-    <header class="fixed top-0 left-0 w-full z-[9999]">
-        @include('partials.navigation.header.main-header')
-    </header>
-    <div id="app-body">
-        @includeWhen(! request()->routeIs('wizard.index'), 'partials.choose-track')
-        @yield('content')
+    <div class="mx-auto px-2 lg:container">
+        <header class="fixed top-0 left-0 w-full z-[9999]">
+            @include('partials.navigation.header.main-header')
+        </header>
+        <div id="app-body">
+            @includeWhen(!request()->routeIs('wizard.index'), 'partials.choose-track')
+            @yield('content')
 
-        @include('partials.navigation.back-to-top')
+            @include('partials.navigation.back-to-top')
 
-        @if (session('toast'))
-            <Toast
-                {!! session('toast-title') ? 'title="' .session('toast-title').'"' : '' !!}
-                text="{{ session('toast') }}"
-                {!! session('toast-type') ? 'type="' .session('toast-type').'"' : '' !!}
-            ></Toast>
-        @endif
+            @if (session('toast'))
+                <Toast {!! session('toast-title') ? 'title="' . session('toast-title') . '"' : '' !!} text="{{ session('toast') }}"
+                    {!! session('toast-type') ? 'type="' . session('toast-type') . '"' : '' !!}></Toast>
+            @endif
 
-        <Notifications
-            position="bottom right"
-            classes="toast"
-            :speed="500"
-            width="450"
-        />
+            <Notifications position="bottom right" classes="toast" :speed="500"
+                width="450" />
+        </div>
+        @include('partials.navigation.footer')
     </div>
-    @include('partials.navigation.footer')
-</div>
-@routes
-@vite(['resources/js/app.js', 'resources/js/scripts.js'])
+    @routes
+    @vite(['resources/js/app.js', 'resources/js/scripts.js'])
 </body>
+
 </html>

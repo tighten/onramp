@@ -19,9 +19,7 @@
                 @else
                     @include('partials.navigation.header.auth-menu')
 
-                    <form id="logout-form"
-                        action="{{ route_wlocale('logout') }}"
-                        method="POST"
+                    <form id="logout-form" action="{{ route_wlocale('logout') }}" method="POST"
                         class="hidden">
                         {{ csrf_field() }}
                     </form>

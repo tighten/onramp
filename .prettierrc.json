@@ -4,5 +4,14 @@
     "semi": true,
     "printWidth": 100,
     "tabWidth": 4,
-    "plugins": ["prettier-plugin-tailwindcss"]
+    "plugins": ["@shufo/prettier-plugin-blade", "prettier-plugin-tailwindcss"],
+    "tailwindStylesheet": "./resources/css/app.css",
+    "overrides": [
+        {
+            "files": ["*.blade.php"],
+            "options": {
+                "parser": "blade"
+            }
+        }
+    ]
 }

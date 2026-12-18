@@ -9,7 +9,6 @@ beforeEach(() => {
         post: vi.fn(() => Promise.resolve()),
         delete: vi.fn(() => Promise.resolve()),
     };
-    vi.spyOn(console, 'log').mockImplementation(() => {});
 });
 
 describe('CompletedButton', () => {
@@ -46,16 +45,42 @@ describe('CompletedButton', () => {
         });
     });
 
-    it('tells the user when saving fails', async () => {
-        window.axios.post = vi.fn(() => Promise.reject(new Error('offline')));
-        vi.spyOn(console, 'error').mockImplementation(() => {});
-        const alert = vi.spyOn(window, 'alert').mockImplementation(() => {});
+    it('does not log anything when saving succeeds', async () => {
+        const log = vi.spyOn(console, 'log');
 
         await mountButton().get('button').trigger('click');
         await flushPromises();
 
-        expect(alert).toHaveBeenCalledOnce();
+        expect(log).not.toHaveBeenCalled();
     });
+
+    it.each([
+        ['marking complete', false, 'post', 'true'],
+        ['marking incomplete', true, 'delete', 'false'],
+    ])(
+        'rolls back and tells the user when %s fails',
+        async (_, initialIsCompleted, method, optimisticState) => {
+            let failRequest;
+            window.axios[method] = vi.fn(
+                () => new Promise((_, reject) => (failRequest = () => reject(new Error('offline'))))
+            );
+            vi.spyOn(console, 'error').mockImplementation(() => {});
+            const alert = vi.spyOn(window, 'alert').mockImplementation(() => {});
+            const wrapper = mountButton({ initialIsCompleted });
+
+            // While the request is in flight, the control shows the new state.
+            await wrapper.get('button').trigger('click');
+            expect(wrapper.get('button').attributes('aria-pressed')).toBe(optimisticState);
+
+            failRequest();
+            await flushPromises();
+
+            expect(wrapper.get('button').attributes('aria-pressed')).toBe(
+                String(initialIsCompleted)
+            );
+            expect(alert).toHaveBeenCalledOnce();
+        }
+    );
 });
 
 describe('CompletedCheckbox', () => {

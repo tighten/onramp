@@ -13,6 +13,8 @@
                         }"
                         class="focus:shadow-outline-teal w-1/2 rounded-l-md border-2 border-silver bg-white p-2 text-sm leading-5 transition duration-100 ease-in-out focus:z-10 focus:outline-none"
                         type="button"
+                        :aria-pressed="showAllModules"
+                        data-testid="show-all-modules"
                         @click="toggleShowAllModules"
                     >
                         All Modules
@@ -25,6 +27,8 @@
                         }"
                         class="focus:shadow-outline-blue -ml-px w-1/2 rounded-r-md border-2 border-silver bg-white p-2 text-sm leading-5 transition duration-100 ease-in-out focus:z-10 focus:outline-none"
                         type="button"
+                        :aria-pressed="!showAllModules"
+                        data-testid="show-my-modules"
                         @click="toggleShowAllModules"
                     >
                         My Modules

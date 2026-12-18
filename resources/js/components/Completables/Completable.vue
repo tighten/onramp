@@ -24,45 +24,35 @@ const { initialIsCompleted, type, id } = defineProps({
 
 const isCompleted = ref(initialIsCompleted);
 
-const markCompleted = () => {
-    window.axios
-        .post(route('user.completions.store', { locale: 'en' }), {
-            completable_type: type,
-            completable_id: id,
-        })
-        .then(() => {
-            console.log('Successfully marked as completed');
-        })
-        .catch((error) => {
-            console.error('Error marking as completed:', error);
-            alert('Error marking as completed. Please try again.');
-        });
-};
+const payload = () => ({
+    completable_type: type,
+    completable_id: id,
+});
 
-const markNotCompleted = () => {
-    window.axios
-        .delete(route('user.completions.destroy', { locale: 'en' }), {
-            data: {
-                completable_type: type,
-                completable_id: id,
-            },
-        })
-        .then(() => {
-            console.log('Successfully marked as not completed');
-        })
-        .catch((error) => {
-            console.error('Error marking as not completed:', error);
-            alert('Error marking as not completed. Please try again.');
-        });
-};
+const markCompleted = () =>
+    window.axios.post(route('user.completions.store', { locale: 'en' }), payload());
+
+const markNotCompleted = () =>
+    window.axios.delete(route('user.completions.destroy', { locale: 'en' }), {
+        data: payload(),
+    });
 
 const toggle = () => {
-    if (isCompleted.value) {
-        markNotCompleted();
-    } else {
-        markCompleted();
-    }
+    const wasCompleted = isCompleted.value;
 
-    isCompleted.value = !isCompleted.value;
+    // Update straight away so the control feels instant, then roll back if
+    // the request fails so it never shows a state that wasn't saved.
+    isCompleted.value = !wasCompleted;
+
+    (wasCompleted ? markNotCompleted() : markCompleted()).catch((error) => {
+        isCompleted.value = wasCompleted;
+
+        console.error('Error updating completion:', error);
+        alert(
+            wasCompleted
+                ? 'Error marking as not completed. Please try again.'
+                : 'Error marking as completed. Please try again.'
+        );
+    });
 };
 </script>

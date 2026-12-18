@@ -50,3 +50,17 @@ test('a learner can mark a resource complete', function (string $device) {
         $user->completions()->where('completable_type', (new Resource)->getMorphClass())->count()
     )->toBe(1));
 })->with(['desktop', 'mobile']);
+
+test('a learner can mark a skill complete', function () {
+    $module = seedBrowserContent();
+    $user = signInLearnerFor($module);
+
+    $skill = '[data-testid="skill-completion-toggle"]:visible >> nth=0';
+
+    visit("/en/modules/{$module->slug}/free-resources")
+        ->assertAttribute($skill, 'aria-pressed', 'false')
+        ->click($skill)
+        ->assertAttribute($skill, 'aria-pressed', 'true');
+
+    eventually(fn () => expect($user->skillCompletions()->count())->toBe(1));
+});

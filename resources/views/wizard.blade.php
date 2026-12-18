@@ -140,7 +140,7 @@
                 <div class="pt-5 mt-8">
                     <div class="flex justify-start">
                         <span class="inline-flex">
-                            <button
+                            <button data-testid="wizard-submit"
                                 class="p-2 text-white no-underline transition duration-200 ease-in-out border border-transparent rounded-md focus:bg-white focus:text-purple bg-purple hover:bg-white hover:text-purple hover:no-underline focus:outline-none border-purple active:bg-white active:text-purple"
                                 type="submit">
                                 {{ ucfirst(__('complete')) }}

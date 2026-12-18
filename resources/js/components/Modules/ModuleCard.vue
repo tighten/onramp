@@ -1,6 +1,7 @@
 <template>
     <div class="w-full flex-initial p-1.5 sm:w-1/2 sm:max-w-xs lg:w-1/3 xl:w-1/4">
         <a
+            data-testid="module-card"
             class="flex h-full w-full transform flex-col shadow-md transition-transform duration-300 hover:scale-95 hover:no-underline"
             :href="moduleUrl"
         >

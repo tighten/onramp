@@ -2,6 +2,8 @@
     <p>
         <button
             @click="showAll"
+            :aria-pressed="choiceIsSelected('all')"
+            data-testid="resource-language-all"
             class="mr-2 cursor-pointer text-base font-semibold text-white transition duration-200 ease-in-out last:mr-0 hover:opacity-100 lg:mr-4 lg:text-xl"
             :class="[choiceIsSelected('all') ? 'opacity-100' : 'opacity-70']"
         >
@@ -10,6 +12,8 @@
 
         <button
             @click="showOnlyLocalLanguage"
+            :aria-pressed="choiceIsSelected('local')"
+            data-testid="resource-language-local"
             class="mr-2 cursor-pointer text-base font-semibold text-white transition duration-200 ease-in-out last:mr-0 hover:opacity-100 lg:mr-4 lg:text-xl"
             :class="[choiceIsSelected('local') ? 'opacity-100' : 'opacity-70']"
         >
@@ -19,6 +23,8 @@
         <span v-if="language !== 'English'">
             <button
                 @click="showEnglishAndLocalLanguage"
+                :aria-pressed="choiceIsSelected('local-and-english')"
+                data-testid="resource-language-local-and-english"
                 class="mr-2 cursor-pointer text-base font-semibold text-white transition duration-200 ease-in-out last:mr-0 hover:opacity-100 lg:mr-4 lg:text-xl"
                 :class="[choiceIsSelected('local-and-english') ? 'opacity-100' : 'opacity-70']"
             >

@@ -3,6 +3,8 @@
         <template v-slot="{ toggle, isCompleted }">
             <button
                 :aria-label="isCompleted ? 'mark as incomplete' : 'mark as completed'"
+                :aria-pressed="isCompleted"
+                data-testid="module-completion-toggle"
                 :class="{
                     'bg-white text-teal hover:bg-transparent hover:text-white': isCompleted,
                 }"

@@ -1,5 +1,5 @@
 <template>
-    <div v-show="isActive">
+    <div v-show="isActive" role="tabpanel">
         <slot></slot>
     </div>
 </template>

@@ -5,6 +5,8 @@
         </a>
 
         <button x-on:click="toggle()" aria-label="Main Menu" type="button"
+            x-bind:aria-expanded="isMenuOpen ? 'true' : 'false'" aria-controls="mobile-menu"
+            data-testid="mobile-menu-toggle"
             class="relative transition duration-300 ease-in-out mobileMenuBtn"
             x-bind:class="isMenuOpen ? 'isActive' : ''">
             <div class="h-[2px] my-3 rounded w-8 bg-mint"
@@ -13,7 +15,8 @@
         </button>
     </div>
 
-    <div x-show="isMenuOpen" x-cloak x-on:click.away="isMenuOpen = false"
+    <div x-show="isMenuOpen" x-cloak x-on:click.away="isMenuOpen = false" id="mobile-menu"
+        data-testid="mobile-menu"
         class="absolute left-0 top-[45px] w-full min-h-[75vh] overflow-y-auto  bg-blue-black pb-4 z-[-1]"
         x-transition:enter="transition-all ease-in duration-200 origin-top"
         x-transition:enter-start="opacity-0 transform scale-y-0"

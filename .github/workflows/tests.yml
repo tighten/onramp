@@ -46,8 +46,13 @@ jobs:
       - name: Build Assets
         run: npm run build
 
+      - name: Run JavaScript tests
+        run: npm test
+
       - name: Generate key
         run: php artisan key:generate
 
+      # Browser tests (tests/Browser) are local-only: the Playwright version
+      # pest-plugin-browser 4.x supports can't install on ubuntu-latest.
       - name: Run PHP tests
-        run: php artisan test
+        run: php artisan test --testsuite=Unit,Feature

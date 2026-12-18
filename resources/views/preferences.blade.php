@@ -211,7 +211,7 @@
                 <div class="pt-5 mt-8">
                     <div class="flex justify-start">
                         <span class="inline-flex">
-                            <x-button.primary type="submit">
+                            <x-button.primary type="submit" data-testid="preferences-submit">
                                 {{ ucfirst(__('save')) }}
                             </x-button.primary>
                         </span>

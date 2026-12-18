@@ -7,6 +7,7 @@
             >
                 <div class="overflow-x-scroll pb-6">
                     <ul
+                        role="tablist"
                         class="flex-no-wrap text-none inline-flex min-w-full border-b-4 border-silver/50"
                     >
                         <li
@@ -21,6 +22,8 @@
                             class="whitespace-no-wrap inline-block text-xl leading-tight font-semibold tracking-tight transition duration-200 ease-in-out focus:outline-none md:text-2xl xl:text-4xl"
                         >
                             <a
+                                role="tab"
+                                :aria-selected="tab.name === activeTabName"
                                 :class="
                                     tab.name === activeTabName
                                         ? 'border-teal'

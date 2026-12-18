@@ -7,19 +7,25 @@
         "dev": "vite",
         "build": "vite build",
         "preview": "vite preview",
-        "format": "prettier \"resources/**/*.{css,js,vue}\" \"resources/views/**/*.blade.php\" --write",
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "format": "prettier \"{resources,tests/js}/**/*.{css,js,vue}\" \"resources/views/**/*.blade.php\" --write",
         "prepare": "husky"
     },
     "devDependencies": {
         "@shufo/prettier-plugin-blade": "^1.16.3",
+        "@vue/test-utils": "^2.6.0",
         "concurrently": "^9.2.5",
         "husky": "^9.1.7",
+        "jsdom": "^31.3.0",
         "laravel-vite-plugin": "^3.1.0",
         "lint-staged": "^17.7.0",
+        "playwright": "~1.59.1",
         "postcss": "^8.5.23",
         "prettier": "^3.6.0",
         "prettier-plugin-tailwindcss": "^0.7.2",
         "vite": "^8.4.4",
+        "vitest": "^5.1.2",
         "vue-loader": "^17.4.2"
     },
     "dependencies": {
@@ -39,7 +45,7 @@
     },
     "$schema": "https://www.schemastore.org/package.json",
     "lint-staged": {
-        "resources/**/*.{css,js,vue}": "prettier --write",
+        "{resources,tests/js}/**/*.{css,js,vue}": "prettier --write",
         "resources/views/**/*.blade.php": "prettier --write",
         "**/!(*.blade).php": "vendor/bin/duster fix --using=tlint,pint"
     }
